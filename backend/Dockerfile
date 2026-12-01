@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- Build: install locked dependencies with uv ---------------------------
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 COPY --from=ghcr.io/astral-sh/uv:0.9.11 /uv /bin/uv
 
 ENV UV_COMPILE_BYTECODE=1 \
@@ -22,7 +22,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev --no-editable
 
 # ---- Runtime: the virtualenv and the app, no uv ---------------------------
-FROM python:3.12-slim
+FROM python:3.15-slim
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
 WORKDIR /app
